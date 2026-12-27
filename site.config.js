@@ -9,5 +9,5 @@ const shared = { defaultHero: 'arm', clusterText: clusterText[cluster] }
 
 export default {
   local: { ...shared, asymptotics: 'http://localhost:5301', portfolio: '', drafts: true, heroSwitcher: true },
-  production: { ...shared, asymptotics: 'https://asymptotics.tech', portfolio: 'https://jasnoormaanportfolio.vercel.app', drafts: false, heroSwitcher: false },
+  production: { ...shared, asymptotics: 'https://asymptotics.tech', portfolio: 'https://jasnoor.vercel.app', drafts: false, heroSwitcher: false },
 }
