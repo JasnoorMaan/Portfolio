@@ -1,27 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="preload"
-      href="/Font1.otf"
-      as="font"
-      type="font/otf"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/Font2.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-    <title>Jasnoor Maan</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!doctype html>
+<html lang="en" data-hero="{{hero}}">
+<head>
+<meta charset="utf-8">
+<title>Jasnoor Singh Maan</title>
+<meta name="claude:search" content="Dark portfolio website for a software engineer. Near-black page with off-white type and live pictures drawn in text characters: a robotic arm that tosses a ball, a moon over water, a map pin, a coin and a server rack. Visitors read about work, projects and engineering stories. Also: ASCII art portfolio, developer site, monochrome resume page.">
+<meta name="description" content="i build performant systems. Jasnoor Singh Maan, Forward Deployed Engineer at Emergent Labs, Bengaluru.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131211">
+{{canonical}}
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jasnoor Singh Maan">
+<meta property="og:description" content="i build performant systems. Forward Deployed Engineer at Emergent Labs, Bengaluru.">
+<meta property="og:image" content="{{share}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words i build performant systems beside a robotic arm balancing a ball, drawn in text characters.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./src/fonts/xanh-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/style.css">
+<script>
+{ const m = /[?&]hero=(arm|water)\b/.exec(location.search); if (m) document.documentElement.dataset.hero = m[1] }
+if (/[?&]from=asymptotics\b/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('arriving')
+  setTimeout(function () { document.documentElement.classList.remove('arriving') }, 1500)
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+{{#switcher}}
+<div class="switch" role="group" aria-label="Preview: choose a hero"><span>Two directions to choose from</span><button type="button" data-pick="arm" id="pick-arm">The arm</button><button type="button" data-pick="water" id="pick-water">The water</button></div>
+{{/switcher}}
+<header class="hero" id="top">
+  <canvas id="field" role="img" aria-label="A robotic arm balancing a ball, drawn in text characters. It follows the cursor, and a click tosses the ball."></canvas>
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="#top">Jasnoor Singh Maan</a>
+    <div><a href="#work">Work</a><a href="#projects">Projects</a>{{#stories}}<a href="#stories">Stories</a>{{/stories}}<a href="#contact">Contact</a></div>
+  </nav>
+  <div class="stage wrap">
+    <h1><span><b id="i">i</b> build</span> <span>performant</span> <span>systems</span></h1>
+    <div class="intro">
+      <p>Forward Deployed Engineer at Emergent Labs, Bengaluru. I ship products end to end, from C++ servers to LLM agents.</p>
+      <p class="acts"><a class="btn full" href="#projects">See projects</a><a class="btn" href="#contact">Get in touch</a></p>
+    </div>
+    <div id="slot"></div>
+  </div>
+  <div class="tools wrap"><p id="meter"></p><div><button type="button" id="toss">Toss the ball</button><button type="button" id="pause" aria-pressed="false">Pause motion</button></div></div>
+</header>
+
+<main>
+<section class="now" id="work" aria-labelledby="now-h">
+  <canvas id="dawn" aria-hidden="true"></canvas>
+  <div class="paper"><div class="wrap">
+    <h2 id="now-h">Emergent Labs</h2>
+    <p class="role"><span>Forward Deployed Engineer</span><span>Oct 2026 to now</span></p>
+    <ul class="deeds">
+      <li><b>300K+</b><p>lines of a Swiss client's code hardened to OWASP ASVS 5.0 Level 2, the OWASP Top 10 and the OWASP Top 10 for LLM applications.</p></li>
+      <li><b>150+</b><p>users on day one for a client's launch, driven by an AI social media agent running agentic Meta Ads campaigns.</p></li>
+      <li><b>2</b><p>client apps guided through publishing on the App Store and Google Play.</p></li>
+      <li><b>1</b><p>standardised MCP server built on the official SDK, published on PyPI and reused across all client projects.</p></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="before wrap" id="wiingy">
+  <div class="who"><h2>Wiingy</h2><p>Software Development Engineer 1</p><p class="soft">Sept 2025 to Oct 2026</p></div>
+  <ul>
+    <li><b>70+</b><p>TypeScript REST endpoints built and maintained across 2 repos, behind the website and internal tools.</p></li>
+    <li><b>60%</b><p>faster FCP and Core Web Vitals load times, at best, from an AWS S3 and Cloudflare image pipeline.</p></li>
+    <li><b>50%+</b><p>less time to resolve issues, after adding LiveKit audio calling across web and mobile.</p></li>
+    <li><b>10+</b><p>A/B experiments on the most-visited page, with the winner shipped.</p></li>
+  </ul>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap"><h2>Projects</h2></div>
+  <article class="wrap"><canvas data-scene="pin" role="img" aria-label="A map pin floating over a city at night, drawn in text characters"></canvas>
+    <div><h3>Scenes</h3><p>A hyperlocal social app with a multithreaded C++ backend: thread pool, PostgreSQL connection pooling, Google sign-in, and Docker builds behind Nginx and Cloudflare.</p><p class="soft">C++, PostgreSQL, React, TypeScript, Docker, Nginx</p><a class="btn" href="https://scenes.asymptotics.tech">Visit Scenes</a></div></article>
+  <article class="wrap"><canvas data-scene="coin" role="img" aria-label="A coin turning above ripples, drawn in text characters"></canvas>
+    <div><h3>Ripl</h3><p>A privacy-first expense tracker that never touches your bank account. iOS Shortcuts send each spend to a FastAPI service, and scheduled jobs add places, flag odd spending and write insights with an LLM.</p><p class="soft">Python, FastAPI, React, TypeScript, LLM, Docker, CI/CD</p><a class="btn" href="https://ripl.asymptotics.tech">Visit Ripl</a></div></article>
+  <article class="wrap"><canvas data-scene="rack" role="img" aria-label="A server rack with softly glowing lights, drawn in text characters"></canvas>
+    <div><h3>$0 server</h3><p>My own Linux box in production, running 2 live services through Cloudflare Tunnel and Nginx with no open inbound ports. Jenkins and Docker Compose handle every deploy, with a separate Jenkins pipeline for each project. {{cluster}}</p><p class="soft">Ubuntu on WSL2, Docker, Jenkins, Nginx, Cloudflare Tunnel, Bash</p><a class="btn handover" href="{{asymptotics}}">Visit asymptotics.tech</a></div></article>
+</section>
+
+{{#stories}}
+<section class="stories wrap" id="stories"><h2>Stories</h2><ul>
+{{stories}}
+</ul></section>
+{{/stories}}
+
+<section class="skills wrap" id="skills"><h2>Skills</h2>
+  <ul class="rate">
+    <li><a href="https://leetcode.com/u/jasnoormxxn/"><b>1992</b>LeetCode peak, Knight</a></li>
+    <li><a href="https://codeforces.com/profile/jayden1000"><b>1521</b>Codeforces peak, Specialist</a></li>
+    <li><a href="https://atcoder.jp/users/electric1"><b>1104</b>AtCoder peak</a></li>
+  </ul>
+  <div class="cols">
+    <div><h3>What I work with</h3><dl>
+      <div><dt>Languages</dt><dd>C++, TypeScript, JavaScript, Python, SQL, HTML/CSS</dd></div>
+      <div><dt>Frameworks</dt><dd>React, Next.js, Node.js, Express, FastAPI, Django, Flask, Tailwind CSS, Material UI</dd></div>
+      <div><dt>Cloud and tools</dt><dd>Cloudflare, AWS, Docker, Kubernetes, Jenkins, Nginx, Redis, BullMQ, Git, Linux</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Prisma, Drizzle</dd></div>
+      <div><dt>Concepts</dt><dd>System design, LLM agents, MCP, WebRTC, CI/CD, OWASP security</dd></div>
+    </dl></div>
+    <div><h3>Won and learned</h3><ul>
+      <li><a href="https://www.linkedin.com/posts/jasnoormaan_exciting-news-i-am-thrilled-to-share-activity-7112457586146222080-0BGU">PixelPerfect Hackathon</a><span>1st of 35+ teams, 2023</span></li>
+      <li><a href="https://www.linkedin.com/posts/jasnoormaan_robotics-winners-technology-activity-7041029077217992704-WgTB">RC Racing and Bot Bolt</a><span>1st place and Best Design, 20+ teams, 2022</span></li>
+      <li>Amazon ML Summer School<span>Selected, 2024</span></li>
+      <li>Summer of Bitcoin<span>Selected, design track, 2024</span></li>
+      <li>NIT Jalandhar<span>B.Tech. in Engineering, minor in Computer Science, 2021 to 2025</span></li>
+    </ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap" id="contact">
+  <h2>Let's collab</h2>
+  <a class="mail" href="mailto:jasnoormwork@gmail.com">jasnoormwork@gmail.com</a>
+  <button type="button" class="btn" id="copy" aria-live="polite">Copy email</button>
+  <div class="foot"><a href="https://github.com/JasnoorMaan">GitHub</a><a href="https://www.linkedin.com/in/jasnoormaan/">LinkedIn</a><a href="https://x.com/mxxnJasnoor">X</a><a href="https://drive.google.com/drive/folders/1IFp6BQH80ZFqRxpmrogoRPPSiBK94Pjj?usp=drive_link">Resume</a><a class="handover" href="{{asymptotics}}">asymptotics.tech</a></div>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
 </html>
